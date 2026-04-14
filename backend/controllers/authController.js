@@ -2,8 +2,8 @@ import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 import { logAction, LOG_ACTIONS } from '../utils/logger.js';
 
-const generateToken = (id) => {
-    return jwt.sign({ id }, process.env.JWT_SECRET, {
+const generateToken = (id, role) => {
+    return jwt.sign({ id, role }, process.env.JWT_SECRET, {
         expiresIn: '7d'
     });
 };
@@ -40,7 +40,7 @@ export const login = async (req, res) => {
             return res.status(403).json({ message: 'Account is deactivated' });
         }
 
-        const token = generateToken(user._id);
+        const token = generateToken(user._id, user.role);
 
         res.cookie('token', token, {
             httpOnly: true,
