@@ -67,7 +67,7 @@ const Sidebar = () => {
       collapsed={collapsed}
       onCollapse={setCollapsed}
       width={220}
-      className="min-h-screen relative z-20"
+      className="h-screen sticky top-0 relative z-20"
       style={{ backgroundColor: '#FFFFFF', borderRight: '1px solid #E0DFDC' }}
       theme="light"
     >

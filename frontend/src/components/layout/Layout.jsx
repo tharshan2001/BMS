@@ -61,7 +61,7 @@ export default function MainLayout() {
         },
       }}
     >
-      <AntdLayout className="min-h-screen">
+      <AntdLayout className="h-screen overflow-hidden">
         <Sidebar />
         <AntdLayout>
           <Header
@@ -88,7 +88,7 @@ export default function MainLayout() {
               </div>
             </div>
           </Header>
-          <Content className="p-6 bg-[#F3F2EF]">
+          <Content className="p-6 bg-[#F3F2EF] overflow-y-auto">
             <Outlet />
           </Content>
         </AntdLayout>
