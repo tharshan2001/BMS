@@ -153,3 +153,37 @@ export const getLedgerSummary = async (req, res) => {
         res.status(500).json({ message: error.message });
     }
 };
+
+export const createExpense = async (req, res) => {
+    try {
+        const { description, category, amount, notes } = req.body;
+
+        if (!description || !category || !amount) {
+            return res.status(400).json({ message: 'Description, category, and amount are required' });
+        }
+
+        const expense = await LedgerEntry.create({
+            description,
+            type: 'expense',
+            category,
+            amount,
+            date: new Date(),
+            notes,
+            createdBy: req.user.id
+        });
+
+        await logAction(
+            LOG_ACTIONS.CREATE_LEDGER,
+            `Expense created: ${description} - ${category} (Rs.${amount})`,
+            req.user,
+            'ledger',
+            expense._id,
+            amount,
+            { description, category, amount }
+        );
+
+        res.status(201).json(expense);
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+};

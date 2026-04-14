@@ -1,7 +1,17 @@
 import { useEffect, useState } from 'react';
-import { Table, Button, Modal, Form, Input, InputNumber, message, Segmented } from 'antd';
+import { Table, Button, Modal, Form, Input, InputNumber, message, Segmented, Select } from 'antd';
 import { Plus, Trash2 } from 'lucide-react';
 import { useBillStore } from '../../store/billStore';
+
+const PHOTO_TYPES = [
+  { value: 'passport', label: 'Passport Photo' },
+  { value: 'visa', label: 'Visa Photo' },
+  { value: 'nic', label: 'NIC Photo' },
+  { value: 'driving_license', label: 'Driving License' },
+  { value: 'printing', label: 'Printing' },
+  { value: 'enlargement', label: 'Enlargement' },
+  { value: 'other', label: 'Other' },
+];
 
 export default function Bills() {
   const { bills, summary, loading, fetchBills, fetchSummary, createBill, deleteBill } = useBillStore();
@@ -80,8 +90,8 @@ export default function Bills() {
       key: 'category',
       width: 100,
       render: (cat) => (
-        <span className={`px-2 py-1 rounded text-xs font-medium ${
-          cat === 'photo' ? 'bg-cyan-100 text-cyan-700' : 'bg-blue-100 text-blue-700'
+        <span className={`px-2 py-1 rounded-full text-xs font-medium ${
+          cat === 'photo' ? 'bg-[#E7F3FF] text-[#0A66C2]' : 'bg-[#E7F3FF] text-[#0A66C2]'
         }`}>
           {cat}
         </span>
@@ -106,10 +116,10 @@ export default function Bills() {
       dataIndex: 'status',
       key: 'status',
       render: (status) => (
-        <span className={`px-2 py-1 rounded text-xs font-medium ${
-          status === 'paid' ? 'bg-green-100 text-green-700' :
-          status === 'partial' ? 'bg-amber-100 text-amber-700' :
-          'bg-red-100 text-red-700'
+        <span className={`px-2 py-1 rounded-full text-xs font-medium ${
+          status === 'paid' ? 'bg-[#057642]/10 text-[#057642]' :
+          status === 'partial' ? 'bg-[#9E5000]/10 text-[#9E5000]' :
+          'bg-[#CC101F]/10 text-[#CC101F]'
         }`}>
           {status}
         </span>
@@ -122,7 +132,7 @@ export default function Bills() {
       render: (_, record) => (
         <button
           onClick={() => handleDelete(record._id)}
-          className="text-red-500 hover:text-red-700"
+          className="text-[#666666] hover:text-[#CC101F]"
         >
           <Trash2 size={16} />
         </button>
@@ -135,13 +145,14 @@ export default function Bills() {
       {contextHolder}
       <div className="flex justify-between items-center mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-[#002747]">Bills</h1>
-          <p className="text-[#333333]">Manage your bills and invoices</p>
+          <h1 className="text-xl font-semibold text-[#191919]">Bills</h1>
+          <p className="text-[#666666]">Manage your bills and invoices</p>
         </div>
         <Button
           type="primary"
           icon={<Plus size={16} />}
           onClick={() => setIsModalOpen(true)}
+          className="bg-[#0A66C2]"
         >
           New Bill
         </Button>
@@ -161,26 +172,26 @@ export default function Bills() {
 
       {summary && (
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-          <div className="bg-white p-4 rounded-lg border border-[#E0E0E0]">
-            <p className="text-sm text-[#333333]">Total Bills</p>
-            <p className="text-2xl font-bold text-[#002747]">{summary.totalBills || 0}</p>
+          <div className="bg-white p-4 rounded-lg border border-[#E0DFDC]">
+            <p className="text-sm text-[#666666]">Total Bills</p>
+            <p className="text-2xl font-semibold text-[#191919]">{summary.totalBills || 0}</p>
           </div>
-          <div className="bg-white p-4 rounded-lg border border-[#E0E0E0]">
-            <p className="text-sm text-[#333333]">Total Amount</p>
-            <p className="text-2xl font-bold text-[#002747]">Rs. {(summary.totalAmount || 0).toLocaleString()}</p>
+          <div className="bg-white p-4 rounded-lg border border-[#E0DFDC]">
+            <p className="text-sm text-[#666666]">Total Amount</p>
+            <p className="text-2xl font-semibold text-[#191919]">Rs. {(summary.totalAmount || 0).toLocaleString()}</p>
           </div>
-          <div className="bg-white p-4 rounded-lg border border-[#E0E0E0]">
-            <p className="text-sm text-[#333333]">Collected</p>
-            <p className="text-2xl font-bold text-[#27AE60]">Rs. {(summary.totalCollected || 0).toLocaleString()}</p>
+          <div className="bg-white p-4 rounded-lg border border-[#E0DFDC]">
+            <p className="text-sm text-[#666666]">Collected</p>
+            <p className="text-2xl font-semibold text-[#057642]">Rs. {(summary.totalCollected || 0).toLocaleString()}</p>
           </div>
-          <div className="bg-white p-4 rounded-lg border border-[#E0E0E0]">
-            <p className="text-sm text-[#333333]">Balance</p>
-            <p className="text-2xl font-bold text-[#FDB913]">Rs. {(summary.totalBalance || 0).toLocaleString()}</p>
+          <div className="bg-white p-4 rounded-lg border border-[#E0DFDC]">
+            <p className="text-sm text-[#666666]">Balance</p>
+            <p className="text-2xl font-semibold text-[#9E5000]">Rs. {(summary.totalBalance || 0).toLocaleString()}</p>
           </div>
         </div>
       )}
 
-      <div className="bg-white rounded-lg border border-[#E0E0E0]">
+      <div className="bg-white rounded-lg border border-[#E0DFDC]">
         <Table
           columns={columns}
           dataSource={bills}
@@ -216,15 +227,25 @@ export default function Bills() {
           </div>
 
           <div className="mb-4">
-            <label className="block text-sm font-medium text-[#333333] mb-2">Items</label>
+            <label className="block text-sm font-medium text-[#191919] mb-2">Items</label>
             {items.map((item, index) => (
               <div key={index} className="flex gap-2 mb-2 items-end">
-                <Input
-                  placeholder="Description"
-                  value={item.description}
-                  onChange={(e) => handleItemChange(index, 'description', e.target.value)}
-                  className="flex-1"
-                />
+                {category === 'photo' ? (
+                  <Select
+                    placeholder="Select type"
+                    value={item.description || undefined}
+                    onChange={(val) => handleItemChange(index, 'description', val)}
+                    options={PHOTO_TYPES}
+                    className="flex-1"
+                  />
+                ) : (
+                  <Input
+                    placeholder="Description"
+                    value={item.description}
+                    onChange={(e) => handleItemChange(index, 'description', e.target.value)}
+                    className="flex-1"
+                  />
+                )}
                 <InputNumber
                   placeholder="Qty"
                   min={1}
@@ -267,7 +288,7 @@ export default function Bills() {
             </Form.Item>
             <div className="flex items-end">
               <div className="flex gap-2 items-center">
-                <span className="text-sm text-[#333333]">Type:</span>
+                <span className="text-sm text-[#191919]">Type:</span>
                 <Segmented
                   size="small"
                   options={[

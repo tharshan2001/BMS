@@ -13,7 +13,12 @@ export const login = async (req, res) => {
         const { username, password } = req.body;
         console.log('Login attempt:', { username });
 
-        const user = await User.findOne({ username });
+        const user = await User.findOne({
+            $or: [
+                { username: username },
+                { email: username }
+            ]
+        });
         console.log('User found:', user ? `Yes (${user.username})` : 'No');
 
         if (!user) {

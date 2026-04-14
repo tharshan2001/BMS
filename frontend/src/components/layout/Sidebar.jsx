@@ -8,6 +8,7 @@ import {
   BookOpen,
   Settings,
   LogOut,
+  Wallet,
 } from 'lucide-react';
 import { useAuthStore } from '../../store/authStore';
 
@@ -44,6 +45,11 @@ const Sidebar = () => {
       icon: <BookOpen size={18} />,
       label: <Link to="/ledger">Ledger</Link>,
     },
+    {
+      key: 'expenses',
+      icon: <Wallet size={18} />,
+      label: <Link to="/expenses">Expenses</Link>,
+    },
     ...(user?.role === 'admin'
       ? [
           {
@@ -60,16 +66,16 @@ const Sidebar = () => {
       collapsible
       collapsed={collapsed}
       onCollapse={setCollapsed}
-      width={260}
+      width={220}
       className="min-h-screen relative z-20"
-      style={{ backgroundColor: '#F8F9FA' }}
+      style={{ backgroundColor: '#FFFFFF', borderRight: '1px solid #E0DFDC' }}
       theme="light"
     >
-      <div className="h-14 flex items-center justify-center border-b border-white/20 bg-[#002747]">
+      <div className="h-[52px] flex items-center justify-center border-b border-[#E0DFDC]">
         <img 
-          src="/logoW.png" 
+          src="/logo.png" 
           alt="Logo" 
-          className={`h-13 w-auto transition-all ${collapsed ? 'w-8' : 'w-28'}`}
+          className={`h-8 w-auto transition-all ${collapsed ? 'w-8' : 'w-28'}`}
         />
       </div>
 
@@ -77,16 +83,16 @@ const Sidebar = () => {
         defaultSelectedKeys={['dashboard']}
         mode="inline"
         items={items}
-        className="border-none px-2 font-medium bg-transparent"
-        style={{ backgroundColor: 'transparent' }}
+        className="border-none font-medium mt-2"
+        style={{ backgroundColor: 'transparent', color: '#666666' }}
       />
 
-      <div className="absolute bottom-16 w-full px-4">
+      <div className="absolute bottom-4 w-full px-4">
         <button
           onClick={handleLogout}
-          className={`flex items-center gap-3 text-[#333333] hover:text-red-600 transition-colors w-full p-2 ${
+          className={`flex items-center gap-3 text-[#666666] hover:text-[#CC101F] transition-colors w-full p-2 rounded ${
             collapsed ? 'justify-center' : 'justify-start'
-          }`}
+          } hover:bg-[#F3F2EF]`}
         >
           <LogOut size={18} />
           {!collapsed && <span className="text-sm font-medium">Logout</span>}

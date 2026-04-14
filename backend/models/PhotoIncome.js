@@ -12,7 +12,7 @@ const photoIncomeSchema = new mongoose.Schema({
     },
     photoType: {
         type: String,
-        enum: ['passport', 'visa', 'driving_license', 'printing', 'enlargement', 'other'],
+        enum: ['passport', 'visa', 'nic', 'driving_license', 'printing', 'enlargement', 'other'],
         required: true
     },
     size: {
